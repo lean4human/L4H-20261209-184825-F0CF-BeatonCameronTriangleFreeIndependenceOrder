@@ -24,6 +24,30 @@
           "value": "猜想把论文中连通二部图的双边比较推广到连通无三角形图，其中允许出现奇圈。两个逐点比较推出 $\\xi(P_n)\\le \\xi(G)\\le \\xi(B_n)$。"
         }
       },
+      "review": {
+        "boundary_cases": "The connected one-vertex graph is included and both comparators then have one vertex, with bipartition sizes zero and one. Both intervals contain their greatest-real-root endpoint and zero. The empty-set term gives each evaluation the value one at zero.",
+        "correspondence": {
+          "conclusion": "On the interval from the greatest root of the input graph to zero the path evaluation is at least the input evaluation. On the interval from the greatest root of the balanced complete bipartite graph to zero the input evaluation is at least the balanced graph evaluation.",
+          "correspondence": "Filtered powersets implement independent subsets, each real product gives the monomial of the subset size, and IsGreatest together with Set.Icc implements the two root-based intervals. The floor and ceiling parts are indexed in the opposite order to the paper and swapping parts preserves the polynomial.",
+          "definitions": "Section 1, pages 2 and 3, counts independent sets by size, defines xi as the greatest real independence root, and defines the weak order by reverse pointwise inequality on the closed interval determined by the graph on the right.",
+          "hypotheses": "The input is a finite undirected simple graph with connectedness and no triangle. The positive order in the manuscript follows from connectedness in Lean, and the order is the cardinality of the given finite vertex type.",
+          "reviewer": "site-review-jaol2Wq6HRjSEqbhV3jp4DqsqZR883lc3ImbV6MeoBM",
+          "scope": "The statement covers the entire connected triangle-free class, including nonbipartite members. The paper states the full conjunction as a conjecture and proves the connected bipartite case in Theorem 5.4. The separately identified TrureTuring declaration has the full conjecture as its conclusion.",
+          "source_statement": "Conjecture 5.5 in section 5, page 23 of arXiv:2006.05511v2 states the weak chain from the path through an arbitrary connected triangle-free graph to the balanced complete bipartite graph of the same order."
+        },
+        "dependencies": "The frozen target imports Mathlib for SimpleGraph, finite sets, real arithmetic, greatest elements and closed intervals. Page 2 records the root-existence result, and the cited upstream theorem is referenced separately by the proof candidate.",
+        "domains": "The input vertex type is finite, with adjacency supplied by SimpleGraph. Arbitrary finite graphs can be relabeled on a Fin type. Both polynomial evaluations and roots range over the real numbers.",
+        "evidence": {
+          "audit_sha256": "7cd437d05a9f445d557871a6babd10923f0bb07bd518fb897d34a10d6cfaeb5d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "61ce75a27fe7d634443b764e6bea26306b9c5fe495457f155ab9856005d624fa"
+        },
+        "nonvacuity": "Connectedness supplies a vertex. A one-vertex graph and a five-cycle are admissible inputs. The greatest real root of a nonempty finite graph exists and is negative by the source fact on page 2, so each interval contains its endpoints and a nonempty interior.",
+        "preparer": "site-publication-67d1b079e2deae0c9e401ea986e40e42f3bafe57",
+        "reviewer": "site-review-jaol2Wq6HRjSEqbhV3jp4DqsqZR883lc3ImbV6MeoBM",
+        "source_sha256": "012eb4ab8dc23049715cd8a8d9067aaf55b14470eb69a91be5a2b07cbdafec30",
+        "target_digest": "15d667b24f68123237d11db16b8b2dc07b2253bcab3113025239f8705d6600a5"
+      },
       "source": {
         "authors": [
           "Iain Beaton",
@@ -35,7 +59,7 @@
         "revision": "67d1b079e2deae0c9e401ea986e40e42f3bafe57",
         "sha256": "012eb4ab8dc23049715cd8a8d9067aaf55b14470eb69a91be5a2b07cbdafec30"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "15d667b24f68123237d11db16b8b2dc07b2253bcab3113025239f8705d6600a5"
     }
   }
