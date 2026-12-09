@@ -9,5 +9,34 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-184825-F0CF-BeatonCameronTriangleFreeIndependenceOrder",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every positive integer $n$ and every connected triangle-free finite simple graph $G$ on $n$ vertices, does\n$$P_n \\preceq G \\preceq B_n$$\nhold, where $P_n$ is the path on $n$ vertices and $B_n=K_{\\lceil n/2\\rceil,\\lfloor n/2\\rfloor}$ is the balanced complete bipartite graph on $n$ vertices?",
+          "title": "Beaton–Cameron Conjecture 5.5 on the independence-polynomial order of connected triangle-free graphs",
+          "value": "The conjecture extends the paper’s connected bipartite result to connected triangle-free graphs, including graphs with odd cycles. The two pointwise comparisons imply $\\xi(P_n)\\le \\xi(G)\\le \\xi(B_n)$."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$ 和每个有 $n$ 个顶点的连通无三角形有限简单图 $G$，是否恒有\n$$P_n \\preceq G \\preceq B_n$$\n其中 $P_n$ 是有 $n$ 个顶点的路径图，$B_n=K_{\\lceil n/2\\rceil,\\lfloor n/2\\rfloor}$ 是有 $n$ 个顶点的平衡完全二部图？",
+          "title": "Beaton–Cameron 猜想 5.5（连通无三角形图的独立多项式序）",
+          "value": "猜想把论文中连通二部图的双边比较推广到连通无三角形图，其中允许出现奇圈。两个逐点比较推出 $\\xi(P_n)\\le \\xi(G)\\le \\xi(B_n)$。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Iain Beaton",
+          "Ben Cameron"
+        ],
+        "locator": "§5, Conjecture 5.5, printed p. 23 (PDF p. 23), immediately following Theorem 5.4 and its proof.",
+        "path": "README.md",
+        "prior_credit": "Beaton and Cameron prove both comparisons for connected bipartite graphs in Theorem 5.4 (p. 23). The final paragraph of that proof obtains the lower comparison from connectedness and the subgraph and tree comparisons. Conjecture 5.5 asks for both comparisons throughout the connected triangle-free class.",
+        "revision": "67d1b079e2deae0c9e401ea986e40e42f3bafe57",
+        "sha256": "012eb4ab8dc23049715cd8a8d9067aaf55b14470eb69a91be5a2b07cbdafec30"
+      },
+      "state": "preparing",
+      "target_digest": "15d667b24f68123237d11db16b8b2dc07b2253bcab3113025239f8705d6600a5"
+    }
+  }
 }
