@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The one-vertex graph is included and its order is positive. An empty vertex type cannot supply the Connected hypothesis.",
+      "clause": "finite-connected-triangle-free-domain",
+      "conclusion": "For every admissible graph the proposition requires both weak comparisons at its cardinality.",
+      "definitions": "SimpleGraph supplies symmetric irreflexive adjacency. CliqueFree 3 excludes a triple of pairwise adjacent vertices.",
+      "dependencies": "The frozen file imports Mathlib and uses the Fintype, SimpleGraph, Connected and CliqueFree interfaces.",
+      "hypotheses": "Both Connected and CliqueFree 3 are hypotheses on the input graph and Connected entails that its vertex type is nonempty.",
+      "nonvacuity": "A single vertex or the five-cycle gives an instance. The five-cycle also shows that the graph-domain hypotheses allow odd cycles.",
+      "quantifiers": "The universally bound finite vertex type and simple graph represent every positive graph order. The order is the cardinality of that type.",
+      "scope_and_credit": "This finite, simple, undirected setting is the convention on page 2, and connected triangle-free is the hypothesis in Beaton and Cameron's Conjecture 5.5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty subset contributes the empty product one. At zero the nonempty subsets contribute zero.",
+      "clause": "independence-evaluation",
+      "conclusion": "Grouping the terms according to their size produces the coefficient-count definition of the independence polynomial on page 2.",
+      "definitions": "Filtering the powerset by IsIndepSet gives exactly those subsets. The product of x over a subset is x to the size of the subset.",
+      "dependencies": "The target builds the evaluation explicitly from the Mathlib finite powerset, independence predicate, finite sum and finite product.",
+      "hypotheses": "All calls for the conjecture use univ, which is the whole vertex set of the corresponding finite graph.",
+      "nonvacuity": "The empty subset always survives the filter, and the one-vertex graph has evaluation one plus x.",
+      "quantifiers": "The evaluation sums over all independent subsets of the given finite vertex set and accepts every real input x.",
+      "scope_and_credit": "The polynomial convention is the definition in section 1 of Beaton and Cameron's paper. The Chinese assumptions name the same collection of independent sets.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The left endpoint is a zero of the right-hand polynomial and zero is included as the right endpoint.",
+      "clause": "greatest-root-weak-order",
+      "conclusion": "The comparison H preceq J means that the evaluation of H is at least the evaluation of J on the interval from the greatest real root of J to zero.",
+      "definitions": "IsGreatest describes the greatest member of the real zero set. Set.Icc implements the closed interval used in the page 3 definition.",
+      "dependencies": "The target uses IsGreatest, Set.Icc and the explicitly defined real evaluation. Page 2 of the paper gives the source reason for the existence of the roots.",
+      "hypotheses": "In the lower branch the right-hand graph is G, which is connected. In the upper branch the right-hand graph has the same positive number of vertices.",
+      "nonvacuity": "The greatest real roots are negative for these nonempty graphs by the source fact on page 2, so each quantified interval is nonempty.",
+      "quantifiers": "For each graph on the right of a comparison the root is witnessed existentially, and the comparison ranges over every real x in the stated interval.",
+      "scope_and_credit": "The greatest-root convention is in section 1 on page 2 and the weak relation is on page 3. Both comparisons use the same relation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n equal to one the natural part sizes are zero and one. Odd n gives adjacent part sizes and even n gives equal sizes.",
+      "clause": "extremal-graphs",
+      "conclusion": "The two comparators are the n-vertex path and the complete bipartite graph with its part sizes as equal as possible.",
+      "definitions": "The path is pathGraph n. Natural division by two yields the floor part, and division of n plus one by two yields the ceiling part.",
+      "dependencies": "Mathlib provides pathGraph, completeBipartiteGraph and Fin. Swapping the two bipartition parts gives an isomorphism preserving independent-set sizes.",
+      "hypotheses": "The vertex count n is positive because the input is connected, and the comparator graphs have n vertices.",
+      "nonvacuity": "The one-vertex case gives both comparator polynomials as one plus x. The construction specifies a balanced graph at every positive order.",
+      "quantifiers": "Once the order of the input is fixed, both comparator graphs are determined by that order.",
+      "scope_and_credit": "The comparator notation is from Conjecture 5.5. The paper lists the ceiling part first and the Lean graph indexes the floor part first.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The comparison includes rG and zero. At zero the two evaluations both equal one.",
+      "clause": "path-lower-comparison",
+      "conclusion": "The first conjunct places the path below G in the weak order by requiring the path evaluation to be at least the evaluation of G.",
+      "definitions": "The left evaluation is that of the path at the order of G, and the right evaluation is that of G on its whole vertex set.",
+      "dependencies": "The mathematical comparison uses the same evaluations and root mechanism as the target. The paper's line after Theorem 5.4 refers to Theorems 2.2 and 3.6.",
+      "hypotheses": "The graph G is finite, simple, undirected, connected and triangle-free by the quantified domain and hypotheses.",
+      "nonvacuity": "The one-vertex graph supplies an admissible comparison with closed interval from negative one to zero.",
+      "quantifiers": "For every admissible G there exists its greatest real independence root rG, and the bound holds for every real x in Set.Icc rG 0.",
+      "scope_and_credit": "This is the first comparison in Conjecture 5.5. The path argument at the end of Theorem 5.4 uses connectedness and the earlier subgraph and tree bounds.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both rB and zero are included. A zero-size part at order one still gives a nonempty graph with greatest root negative one.",
+      "clause": "balanced-bipartite-upper-comparison",
+      "conclusion": "The second conjunct places G below the balanced graph in the weak order by comparing the evaluation of G above that of the balanced graph.",
+      "definitions": "The balanced graph is the complete bipartite graph of the given order, and the root is taken from its evaluation on its whole vertex set.",
+      "dependencies": "The comparison uses the real evaluation and greatest-root interval from the frozen formalization. The cited fixed upstream theorem states this entire upper comparison under the target hypotheses.",
+      "hypotheses": "The same connected and triangle-free hypotheses on G apply. The balanced graph is nonempty because it shares the positive order of G.",
+      "nonvacuity": "The balanced complete bipartite graph of each positive order is an admissible input and gives an equality case.",
+      "quantifiers": "For every admissible G there exists the greatest real independence root rB of the balanced complete bipartite graph, and the bound covers every real x in Set.Icc rB 0.",
+      "scope_and_credit": "Theorem 5.4 proves the upper comparison for connected bipartite input. Conjecture 5.5 proposes it throughout the connected triangle-free class.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "61ce75a27fe7d634443b764e6bea26306b9c5fe495457f155ab9856005d624fa",
+  "repository": "lean4human/L4H-20261209-184825-F0CF-BeatonCameronTriangleFreeIndependenceOrder",
+  "reviewer_operation": "site-review-jaol2Wq6HRjSEqbhV3jp4DqsqZR883lc3ImbV6MeoBM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript states the complete chain of Conjecture 5.5 and explicitly expands it into two weak pointwise comparisons. The six clauses cover the universal graph domain and both hypotheses, the independent-set evaluation, the greatest-root order definition, the fixed comparator graphs, and each inequality on its own closed interval. The graph and polynomial definitions match section 1, pages 2 and 3. Conjecture 5.5 and the connected bipartite result of Theorem 5.4 are attributed to Iain Beaton and Ben Cameron.",
+  "source_digest": "012eb4ab8dc23049715cd8a8d9067aaf55b14470eb69a91be5a2b07cbdafec30",
+  "target_id": "proposition"
+}
