@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every positive integer $n$ and every connected triangle-free finite simple graph $G$ on $n$ vertices, does",
+      "id": "finite-connected-triangle-free-domain",
+      "lean_fragment": "  ∀ (V : Type) [Fintype V] (G : SimpleGraph V), G.Connected → G.CliqueFree 3 →\n    let n := Fintype.card V",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "All graphs are finite, simple and undirected. Triangle-free means that no three vertices form a clique. For a nonempty graph $H$, let\n$$I(H,x)=\\sum_{S\\subseteq V(H)\\,:\\,S\\text{ independent}} x^{|S|},$$\nincluding the empty set",
+      "id": "independence-evaluation",
+      "lean_fragment": "noncomputable def beatonCameronIndependenceEval {V : Type*}\n    (G : SimpleGraph V) (U : Finset V) (x : ℝ) : ℝ :=\n  ∑ S ∈ U.powerset.filter (fun S => G.IsIndepSet (S : Set V)), ∏ _v ∈ S, x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\xi(H)$ for its greatest real zero. For nonempty graphs $H$ and $J$, the paper defines $H\\preceq J$ by requiring $I(H,x)\\ge I(J,x)$ for every real $x\\in[\\xi(J),0]$.",
+      "id": "greatest-root-weak-order",
+      "lean_fragment": "    (∃ rG, IsGreatest {x : ℝ | beatonCameronIndependenceEval G univ x = 0} rG ∧\n      ∀ x ∈ Set.Icc rG 0,\n        beatonCameronIndependenceEval (pathGraph n) univ x ≥\n          beatonCameronIndependenceEval G univ x) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$P_n$ is the path on $n$ vertices and $B_n=K_{\\lceil n/2\\rceil,\\lfloor n/2\\rfloor}$ is the balanced complete bipartite graph on $n$ vertices?",
+      "id": "extremal-graphs",
+      "lean_fragment": "    let n := Fintype.card V\n    let B := completeBipartiteGraph (Fin (n / 2)) (Fin ((n + 1) / 2))\n    (∃ rG, IsGreatest {x : ℝ | beatonCameronIndependenceEval G univ x = 0} rG ∧\n      ∀ x ∈ Set.Icc rG 0,\n        beatonCameronIndependenceEval (pathGraph n) univ x ≥",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Thus the two conjectured comparisons require $I(P_n,x)\\ge I(G,x)$ for every $x\\in[\\xi(G),0]$",
+      "id": "path-lower-comparison",
+      "lean_fragment": "    (∃ rG, IsGreatest {x : ℝ | beatonCameronIndependenceEval G univ x = 0} rG ∧\n      ∀ x ∈ Set.Icc rG 0,\n        beatonCameronIndependenceEval (pathGraph n) univ x ≥\n          beatonCameronIndependenceEval G univ x) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$I(G,x)\\ge I(B_n,x)$ for every $x\\in[\\xi(B_n),0]$. Both intervals include their endpoints.",
+      "id": "balanced-bipartite-upper-comparison",
+      "lean_fragment": "    (∃ rB, IsGreatest {x : ℝ | beatonCameronIndependenceEval B univ x = 0} rB ∧\n      ∀ x ∈ Set.Icc rB 0,\n        beatonCameronIndependenceEval G univ x ≥ beatonCameronIndependenceEval B univ x)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-67d1b079e2deae0c9e401ea986e40e42f3bafe57",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target expresses the two pointwise comparisons as a conjunction, with a greatest real zero specified separately for each right-hand graph. The encoding uses one summand per independent vertex subset and retains both endpoints of each interval.",
+      "credit": "Iain Beaton and Ben Cameron state Conjecture 5.5 on page 23 of arXiv:2006.05511v2. Their Theorem 5.4 gives the connected bipartite case, and the closing argument for the path comparison uses connectedness. The full conjunction is the statement of TrureTuring's separately cited fixed declaration.",
+      "motivation": "The weak independence-polynomial order compares evaluations on a closed greatest-root interval and therefore orders the greatest real roots. The paper's connected bipartite result motivates asking for the same two bounds over the connected triangle-free class, which also contains graphs with odd cycles.",
+      "statement": "For every positive integer $n$ and every connected triangle-free finite simple graph $G$ on $n$ vertices, does\n$$P_n \\preceq G \\preceq B_n$$\nhold, where $P_n$ is the path on $n$ vertices and $B_n=K_{\\lceil n/2\\rceil,\\lfloor n/2\\rfloor}$ is the balanced complete bipartite graph on $n$ vertices?",
+      "title": "Beaton–Cameron Conjecture 5.5 on the independence-polynomial order of connected triangle-free graphs"
+    },
+    "zh": {
+      "contribution": "冻结目标保留两条逐点不等式的合取，分别明确右侧参照图的最大实根，并保留各自闭区间的两个端点。独立多项式对每个独立顶点集取一个求和项。",
+      "credit": "Iain Beaton 和 Ben Cameron 在 arXiv:2006.05511v2 第 23 页提出猜想 5.5。他们在定理 5.4 中证明连通二部图的情形，证明末尾的路径图比较仅用连通性和既有比较结果。完整合取对应另行引用的 TrureTuring 固定声明。",
+      "motivation": "独立多项式的弱序在由最大实根确定的闭区间内逐点比较多项式，从而也比较最大实根。原文已处理连通二部图。猜想把同样的双边界推广到连通无三角形图，其中也包括含奇圈的图。",
+      "statement": "对每个正整数 $n$ 和每个有 $n$ 个顶点的连通无三角形有限简单图 $G$，是否恒有\n$$P_n \\preceq G \\preceq B_n$$\n其中 $P_n$ 是有 $n$ 个顶点的路径图，$B_n=K_{\\lceil n/2\\rceil,\\lfloor n/2\\rfloor}$ 是有 $n$ 个顶点的平衡完全二部图？",
+      "title": "Beaton–Cameron 猜想 5.5（连通无三角形图的独立多项式序）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-184825-F0CF-BeatonCameronTriangleFreeIndependenceOrder",
+  "review_scope": {
+    "boundary_cases": "The connected one-vertex graph is included and both comparators then have one vertex, with bipartition sizes zero and one. Both intervals contain their greatest-real-root endpoint and zero. The empty-set term gives each evaluation the value one at zero.",
+    "correspondence": {
+      "conclusion": "On the interval from the greatest root of the input graph to zero the path evaluation is at least the input evaluation. On the interval from the greatest root of the balanced complete bipartite graph to zero the input evaluation is at least the balanced graph evaluation.",
+      "correspondence": "Filtered powersets implement independent subsets, each real product gives the monomial of the subset size, and IsGreatest together with Set.Icc implements the two root-based intervals. The floor and ceiling parts are indexed in the opposite order to the paper and swapping parts preserves the polynomial.",
+      "definitions": "Section 1, pages 2 and 3, counts independent sets by size, defines xi as the greatest real independence root, and defines the weak order by reverse pointwise inequality on the closed interval determined by the graph on the right.",
+      "hypotheses": "The input is a finite undirected simple graph with connectedness and no triangle. The positive order in the manuscript follows from connectedness in Lean, and the order is the cardinality of the given finite vertex type.",
+      "reviewer": "site-review-jaol2Wq6HRjSEqbhV3jp4DqsqZR883lc3ImbV6MeoBM",
+      "scope": "The statement covers the entire connected triangle-free class, including nonbipartite members. The paper states the full conjunction as a conjecture and proves the connected bipartite case in Theorem 5.4. The separately identified TrureTuring declaration has the full conjecture as its conclusion.",
+      "source_statement": "Conjecture 5.5 in section 5, page 23 of arXiv:2006.05511v2 states the weak chain from the path through an arbitrary connected triangle-free graph to the balanced complete bipartite graph of the same order."
+    },
+    "dependencies": "The frozen target imports Mathlib for SimpleGraph, finite sets, real arithmetic, greatest elements and closed intervals. Page 2 records the root-existence result, and the cited upstream theorem is referenced separately by the proof candidate.",
+    "domains": "The input vertex type is finite, with adjacency supplied by SimpleGraph. Arbitrary finite graphs can be relabeled on a Fin type. Both polynomial evaluations and roots range over the real numbers.",
+    "nonvacuity": "Connectedness supplies a vertex. A one-vertex graph and a five-cycle are admissible inputs. The greatest real root of a nonempty finite graph exists and is negative by the source fact on page 2, so each interval contains its endpoints and a nonempty interior.",
+    "preparer": "site-publication-67d1b079e2deae0c9e401ea986e40e42f3bafe57",
+    "reviewer": "site-review-jaol2Wq6HRjSEqbhV3jp4DqsqZR883lc3ImbV6MeoBM",
+    "source_sha256": "012eb4ab8dc23049715cd8a8d9067aaf55b14470eb69a91be5a2b07cbdafec30",
+    "target_digest": "15d667b24f68123237d11db16b8b2dc07b2253bcab3113025239f8705d6600a5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Iain Beaton",
+      "Ben Cameron"
+    ],
+    "locator": "§5, Conjecture 5.5, printed p. 23 (PDF p. 23), immediately following Theorem 5.4 and its proof.",
+    "path": "README.md",
+    "prior_credit": "Beaton and Cameron prove both comparisons for connected bipartite graphs in Theorem 5.4 (p. 23). The final paragraph of that proof obtains the lower comparison from connectedness and the subgraph and tree comparisons. Conjecture 5.5 asks for both comparisons throughout the connected triangle-free class.",
+    "revision": "67d1b079e2deae0c9e401ea986e40e42f3bafe57",
+    "sha256": "012eb4ab8dc23049715cd8a8d9067aaf55b14470eb69a91be5a2b07cbdafec30"
+  },
+  "source_digest": "012eb4ab8dc23049715cd8a8d9067aaf55b14470eb69a91be5a2b07cbdafec30",
+  "sources": {
+    "README.md": {
+      "sha256": "012eb4ab8dc23049715cd8a8d9067aaf55b14470eb69a91be5a2b07cbdafec30"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Finset SimpleGraph\nopen scoped BigOperators Classical\n\n/-- The independence polynomial evaluated by summing one monomial per independent set. -/\nnoncomputable def beatonCameronIndependenceEval {V : Type*}\n    (G : SimpleGraph V) (U : Finset V) (x : ℝ) : ℝ :=\n  ∑ S ∈ U.powerset.filter (fun S => G.IsIndepSet (S : Set V)), ∏ _v ∈ S, x\n\n/-- Beaton–Cameron Conjecture 5.5, arXiv:2006.05511v2, §5, p. 23. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type) [Fintype V] (G : SimpleGraph V), G.Connected → G.CliqueFree 3 →\n    let n := Fintype.card V\n    let B := completeBipartiteGraph (Fin (n / 2)) (Fin ((n + 1) / 2))\n    (∃ rG, IsGreatest {x : ℝ | beatonCameronIndependenceEval G univ x = 0} rG ∧\n      ∀ x ∈ Set.Icc rG 0,\n        beatonCameronIndependenceEval (pathGraph n) univ x ≥\n          beatonCameronIndependenceEval G univ x) ∧\n    (∃ rB, IsGreatest {x : ℝ | beatonCameronIndependenceEval B univ x = 0} rB ∧\n      ∀ x ∈ Set.Icc rB 0,\n        beatonCameronIndependenceEval G univ x ≥ beatonCameronIndependenceEval B univ x)\n",
+    "state": "preparing",
+    "target_digest": "15d667b24f68123237d11db16b8b2dc07b2253bcab3113025239f8705d6600a5"
+  },
+  "target_id": "proposition"
+}
