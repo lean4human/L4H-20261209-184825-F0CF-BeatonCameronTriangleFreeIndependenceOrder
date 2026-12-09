@@ -1,3 +1,25 @@
+# Beaton–Cameron Conjecture 5.5 on the independence-polynomial order of connected triangle-free graphs
+
+## Original statement
+
+For every positive integer $n$ and every connected triangle-free finite simple graph $G$ on $n$ vertices, does
+$$P_n \preceq G \preceq B_n$$
+hold, where $P_n$ is the path on $n$ vertices and $B_n=K_{\lceil n/2\rceil,\lfloor n/2\rfloor}$ is the balanced complete bipartite graph on $n$ vertices?
+
+## Source or original work
+
+Iain Beaton and Ben Cameron, On the largest real root of the independence polynomial of a unicyclic graph, arXiv:2006.05511v2 (28 June 2022). §5, Conjecture 5.5, printed p. 23 (PDF p. 23), immediately following Theorem 5.4 and its proof.
+
+## Definitions and assumptions
+
+All graphs are finite, simple and undirected. Triangle-free means that no three vertices form a clique. For a nonempty graph $H$, let
+$$I(H,x)=\sum_{S\subseteq V(H)\,:\,S\text{ independent}} x^{|S|},$$
+including the empty set, and write $\xi(H)$ for its greatest real zero. For nonempty graphs $H$ and $J$, the paper defines $H\preceq J$ by requiring $I(H,x)\ge I(J,x)$ for every real $x\in[\xi(J),0]$.
+
+Thus the two conjectured comparisons require $I(P_n,x)\ge I(G,x)$ for every $x\in[\xi(G),0]$ and $I(G,x)\ge I(B_n,x)$ for every $x\in[\xi(B_n),0]$. Both intervals include their endpoints.
+
+[Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
+
 # Lean4Human Proof Workspace
 
 **English** · [简体中文](#简体中文)
