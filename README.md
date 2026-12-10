@@ -18,6 +18,22 @@ including the empty set, and write $\xi(H)$ for its greatest real zero. For none
 
 Thus the two conjectured comparisons require $I(P_n,x)\ge I(G,x)$ for every $x\in[\xi(G),0]$ and $I(G,x)\ge I(B_n,x)$ for every $x\in[\xi(B_n),0]$. Both intervals include their endpoints.
 
+## Source attribution
+
+Authors: Iain Beaton, Ben Cameron
+
+Location: §5, Conjecture 5.5, printed p. 23 (PDF p. 23), immediately following Theorem 5.4 and its proof.
+
+Beaton and Cameron prove both comparisons for connected bipartite graphs in Theorem 5.4 (p. 23). The final paragraph of that proof obtains the lower comparison from connectedness and the subgraph and tree comparisons. Conjecture 5.5 asks for both comparisons throughout the connected triangle-free class.
+
+Previous manuscript commit: `67d1b079e2deae0c9e401ea986e40e42f3bafe57`
+
+## 中文题面
+
+对每个正整数 $n$ 和每个有 $n$ 个顶点的连通无三角形有限简单图 $G$，是否恒有
+$$P_n \preceq G \preceq B_n$$
+其中 $P_n$ 是有 $n$ 个顶点的路径图，$B_n=K_{\lceil n/2\rceil,\lfloor n/2\rfloor}$ 是有 $n$ 个顶点的平衡完全二部图？
+
 [Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
 
 # Lean4Human Proof Workspace
