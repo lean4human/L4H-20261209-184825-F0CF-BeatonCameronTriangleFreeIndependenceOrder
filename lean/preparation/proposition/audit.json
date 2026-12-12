@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "An empty vertex type cannot satisfy connectedness. The connected graph on one vertex can satisfy both graph hypotheses.",
+      "clause": "graph-domain",
+      "conclusion": "Under these graph hypotheses the proposition requires both comparisons for the same graph and the same cardinality.",
+      "definitions": "A Mathlib simple graph has a symmetric and irreflexive adjacency relation. Forbidding a clique of size three excludes exactly the triangles.",
+      "dependencies": "Mathlib supplies finite cardinality, simple graphs, connectedness and clique freeness. The source defines the graph class directly.",
+      "hypotheses": "Connectedness and freedom from three-cliques are the two hypotheses on the arbitrary graph. Connectedness includes existence of a vertex.",
+      "nonvacuity": "The single vertex graph and every nonempty path are admissible. A five cycle also satisfies the hypotheses and has an odd cycle.",
+      "quantifiers": "The universal binder ranges over finite vertex types and all simple graphs on them. For each connected graph its cardinality determines the positive integer in the source.",
+      "scope_and_credit": "The class is the one stated by Iain Beaton and Ben Cameron in Conjecture Five Point Five. Theorem Five Point Four treats the connected bipartite class.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At one vertex the balanced parts have sizes zero and one. At even orders they are equal, and at odd orders they differ by one.",
+      "clause": "path-and-balanced-graph",
+      "conclusion": "The path occupies the lower position and the balanced complete bipartite graph the upper position in the conjectured weak order.",
+      "definitions": "The path graph has the prescribed number of vertices. The two bipartition sizes are the floor and ceiling of half the count. Exchanging the parts gives the same graph up to isomorphism.",
+      "dependencies": "Mathlib supplies the path graph, the complete bipartite graph, finite index types and natural number division.",
+      "hypotheses": "The input graph is connected and triangle free, so its vertex count is positive. The comparator construction uses that count.",
+      "nonvacuity": "For each positive vertex count both comparator graphs are specified on finite types of that order, including when one part is empty.",
+      "quantifiers": "The path and the balanced complete bipartite graph are determined for each admissible vertex count. The proposition imposes no additional choices of extremal graphs.",
+      "scope_and_credit": "Both comparator graphs are specified in the original authors’ displayed conjecture. The balanced comparator already occurs in their preceding theorem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty independent set contributes the empty product one, so evaluation at zero is one for each graph.",
+      "clause": "independence-evaluation",
+      "conclusion": "Grouping the sum by subset cardinality recovers the paper’s polynomial, with the coefficient of each degree counting independent sets of that size.",
+      "definitions": "Filtering the powerset by the independent-set predicate selects precisely the sets counted by the paper. The product of one copy of the input per vertex is the corresponding monomial.",
+      "dependencies": "The evaluation uses the Mathlib powerset, filter, independent-set predicate and finite sum and product on the real numbers.",
+      "hypotheses": "The full vertex set is finite for every graph used by the conjecture. Independence requires distinct vertices of the chosen set to be pairwise nonadjacent.",
+      "nonvacuity": "The summand specifies each monomial explicitly. A singleton contributes one copy of the input and a two-vertex independent set contributes its square.",
+      "quantifiers": "The evaluation takes a finite vertex set and a real input. It sums a term for every independent subset, and the conjecture uses all vertices.",
+      "scope_and_credit": "The polynomial is defined in the original paper on page two. The change to explicit finite product syntax retains exactly the same factors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The paper places the relevant zero between minus one and zero, with minus one allowed and zero excluded. The comparison intervals include their two endpoints.",
+      "clause": "greatest-real-root-and-order",
+      "conclusion": "The first interval starts at the greatest real zero of the input graph. The second starts at the greatest real zero of the balanced graph. Both end at zero.",
+      "definitions": "The greatest real zero is the witness specified by greatest-element membership and maximality. The weak order compares evaluations over the closed interval anchored to the right-hand graph.",
+      "dependencies": "The source defines the greatest real root and the weak order on pages two and three. Lean uses greatest-element membership and a closed real interval.",
+      "hypotheses": "Connectedness makes the input graph nonempty. The balanced graph has the same positive order, so both graphs for which witnesses are required are nonempty.",
+      "nonvacuity": "Each witness must itself be a real zero. The paper records existence of the greatest real zero for the nonempty graphs in use, and the interval contains zero.",
+      "quantifiers": "For each right-hand graph a real witness belongs to its zero set and bounds that set above. The pointwise comparison then ranges over every real point in the associated interval.",
+      "scope_and_credit": "The paper attributes the order to Csikvári. Beaton and Cameron apply that order to the two specific comparisons in Conjecture Five Point Five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inequality includes the greatest real zero of the input graph and zero. At zero both evaluations are one.",
+      "clause": "path-lower-comparison",
+      "conclusion": "The path evaluation is greater than or equal to the input graph evaluation at every point in the first interval. This places the path below the input graph in the paper’s weak order.",
+      "definitions": "The path has the same vertex count as the input graph. The comparison uses their independence evaluations over their respective full vertex sets.",
+      "dependencies": "The Lean clause uses the path graph, the independence evaluation, the greatest-element predicate and the closed-interval operation.",
+      "hypotheses": "The quantified input remains finite, simple, connected and triangle free. The lower comparison uses its greatest real zero to specify the interval.",
+      "nonvacuity": "The greatest real zero must exist as part of the first conjunct, whose pointwise inequality applies throughout a nonempty closed interval.",
+      "quantifiers": "For each admissible input graph the first conjunct ranges over every real evaluation point in the closed interval from that graph’s greatest real zero to zero.",
+      "scope_and_credit": "The original paper derives the lower comparison from connectedness and its subgraph and tree results in the proof of Theorem Five Point Four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The comparison includes both the greatest real zero of the balanced graph and zero. It allows equality throughout when the two graphs are isomorphic.",
+      "clause": "balanced-upper-comparison",
+      "conclusion": "The input graph evaluation is greater than or equal to the balanced graph evaluation at every point in the second interval. The input graph is below the balanced graph in the weak order.",
+      "definitions": "The balanced graph is complete bipartite with part sizes differing by at most one and the same vertex count as the input graph.",
+      "dependencies": "The Lean clause uses the complete bipartite graph, the independence evaluation, greatest-element membership and the closed-interval operation.",
+      "hypotheses": "The input graph remains connected and triangle free. The chosen endpoint is the greatest real zero of the balanced graph.",
+      "nonvacuity": "The balanced graph has positive order and its greatest real zero must be provided. The interval also contains the evaluation point zero.",
+      "quantifiers": "For each admissible input graph the second conjunct ranges over every real evaluation point in the closed interval from the balanced graph’s greatest real zero to zero.",
+      "scope_and_credit": "The original theorem handles the connected bipartite class. The saved Trureturing citation covers the upper comparison throughout the conjectured class together with the lower comparison.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Graphs with one vertex are admitted by connectedness. Both intervals are closed, and equality of evaluations is permitted throughout either interval.",
+      "clause": "both-comparisons",
+      "conclusion": "The final conjunction requires the path-to-input and input-to-balanced inequalities in their full respective intervals. Both are weak inequalities.",
+      "definitions": "The chained weak order is the conjunction of the comparison with the path and the comparison with the balanced complete bipartite graph.",
+      "dependencies": "The target uses Mathlib graph constructions and arithmetic, together with the independent-set evaluation defined in the same frozen file.",
+      "hypotheses": "The shared hypotheses are finiteness, simplicity, connectedness and triangle freeness. Each conjunct selects the greatest real zero of its own right-hand graph.",
+      "nonvacuity": "The admissible class includes nonempty paths and the five cycle. For each admissible graph the two root witnesses must exist and both intervals include zero.",
+      "quantifiers": "One universal quantifier covers the admissible input graphs. Both comparison clauses must hold for each graph, with a separate universal real quantifier inside each clause.",
+      "scope_and_credit": "Beaton and Cameron stated the full chain as one original conjecture. The fixed Trureturing theorem is credited for proving that positive conjunction.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "05d0854a234cbb559a8ecb3f2619fb2ddad53a4feae9b3886181826169d06e79",
+  "repository": "lean4human/L4H-20261209-184825-F0CF-BeatonCameronTriangleFreeIndependenceOrder",
+  "reviewer_operation": "site-review-H_smZvKLxlY6ELTdNeKn3iWx-hGybEL25cy0C1YAqdI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original authors state one chained weak-order conjecture. Their graph conventions and definition of the independence polynomial are on page two, and their right-hand-root definition of the weak order is on page three. The frozen manuscript expands both adjacent comparisons on the full closed intervals. The Lean proposition quantifies over precisely the connected finite simple triangle-free graphs, uses comparator graphs of the same order, and conjoins the two comparison clauses with separate greatest-real-root witnesses.",
+  "source_digest": "40110b3c8214300f3d33b5f985b114d225d0898292b3f79370b04cd82be5ed54",
+  "target_id": "proposition"
+}

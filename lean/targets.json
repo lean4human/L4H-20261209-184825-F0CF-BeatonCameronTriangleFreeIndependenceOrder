@@ -24,6 +24,30 @@
           "value": "猜想将论文关于连通二部图的两个弱序比较推广到连通无三角形图，其中允许出现奇圈。这些比较也将三个独立多项式的最大实根从小到大排列为路径图、给定图和平衡完全二部图的最大实根，允许相等。"
         }
       },
+      "review": {
+        "boundary_cases": "Connectedness supplies a vertex. A one-vertex path and a balanced graph with one empty part are both included. Each comparison includes its greatest-root endpoint and zero.",
+        "correspondence": {
+          "conclusion": "The path precedes the input graph and the input graph precedes the balanced complete bipartite graph in the paper’s weak independence-polynomial order.",
+          "correspondence": "Each comparison is expressed by a greatest-root witness and a weak pointwise inequality from that root through zero. The order of the two balanced parts gives an isomorphic graph.",
+          "definitions": "The independent-set generating polynomial is evaluated by summing the appropriate monomial over all independent vertex sets. The paper defines the order using the greatest real zero of the right-hand graph.",
+          "hypotheses": "The input graph is a connected triangle-free finite simple undirected graph. Its vertex count is positive by connectedness.",
+          "reviewer": "site-review-H_smZvKLxlY6ELTdNeKn3iWx-hGybEL25cy0C1YAqdI",
+          "scope": "The proposition covers the complete original conjecture, including both comparisons for every admissible order. The authors’ earlier theorem and the later fixed full proof are credited at their respective scopes.",
+          "source_statement": "The original claim is Conjecture Five Point Five on page twenty-three of the June 2022 arXiv version of the paper by Iain Beaton and Ben Cameron."
+        },
+        "dependencies": "The frozen target imports Mathlib and defines its own independence evaluation. The fixed Trureturing theorem supplies the positive solution for these two closed-interval inequalities.",
+        "domains": "Graph vertices form a finite type. The summed sets are finite subsets of its full vertex set. Polynomial evaluations, zeros and interval points are real.",
+        "evidence": {
+          "audit_sha256": "027095413e6d2740e3d46dac6898af42ac5f16424f240c39e01b6ab233391151",
+          "owner_pull_request": 2,
+          "proposal_sha256": "05d0854a234cbb559a8ecb3f2619fb2ddad53a4feae9b3886181826169d06e79"
+        },
+        "nonvacuity": "Nonempty paths and the five cycle meet the graph hypotheses. Greatest-root membership supplies an actual zero for each interval, and zero is an included evaluation point.",
+        "preparer": "site-publication-e22c7b4a9870f7a1575e3ceb4d7186efad86b262",
+        "reviewer": "site-review-H_smZvKLxlY6ELTdNeKn3iWx-hGybEL25cy0C1YAqdI",
+        "source_sha256": "40110b3c8214300f3d33b5f985b114d225d0898292b3f79370b04cd82be5ed54",
+        "target_digest": "efb941e10750b77278c37618954a4fa0e618063e727bcc63fdd27242a978e103"
+      },
       "source": {
         "authors": [
           "Iain Beaton",
@@ -35,7 +59,7 @@
         "revision": "e22c7b4a9870f7a1575e3ceb4d7186efad86b262",
         "sha256": "40110b3c8214300f3d33b5f985b114d225d0898292b3f79370b04cd82be5ed54"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "efb941e10750b77278c37618954a4fa0e618063e727bcc63fdd27242a978e103"
     }
   }
