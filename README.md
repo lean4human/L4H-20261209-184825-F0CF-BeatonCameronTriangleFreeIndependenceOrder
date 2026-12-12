@@ -26,13 +26,21 @@ Location: §5, Conjecture 5.5, printed p. 23 (PDF p. 23), immediately following 
 
 Beaton and Cameron prove both comparisons for connected bipartite graphs in Theorem 5.4 (p. 23). The final paragraph of that proof obtains the lower comparison from connectedness and the subgraph and tree comparisons. Conjecture 5.5 asks for both comparisons throughout the connected triangle-free class.
 
-Previous manuscript commit: `67d1b079e2deae0c9e401ea986e40e42f3bafe57`
+Previous manuscript commit: `f3d699e5979a8553a31bff02477c1f5de1c22e57`
 
 ## 中文题面
 
 对每个正整数 $n$ 和每个有 $n$ 个顶点的连通无三角形有限简单图 $G$，是否恒有
 $$P_n \preceq G \preceq B_n$$
 其中 $P_n$ 是有 $n$ 个顶点的路径图，$B_n=K_{\lceil n/2\rceil,\lfloor n/2\rfloor}$ 是有 $n$ 个顶点的平衡完全二部图？
+
+## Mathematical value
+
+The conjecture extends the paper’s two weak-order comparisons from connected bipartite graphs to connected triangle-free graphs, which can contain odd cycles. The comparisons also order the corresponding greatest real independence roots from the path to the input graph and then to the balanced complete bipartite graph.
+
+## 中文价值说明
+
+猜想将论文关于连通二部图的两个弱序比较推广到连通无三角形图，其中允许出现奇圈。这些比较也将三个独立多项式的最大实根从小到大排列为路径图、给定图和平衡完全二部图的最大实根，允许相等。
 
 [Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
 
