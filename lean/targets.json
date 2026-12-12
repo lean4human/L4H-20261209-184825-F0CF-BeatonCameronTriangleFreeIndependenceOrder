@@ -16,12 +16,12 @@
         "en": {
           "statement": "For every positive integer $n$ and every connected triangle-free finite simple graph $G$ on $n$ vertices, does\n$$P_n \\preceq G \\preceq B_n$$\nhold, where $P_n$ is the path on $n$ vertices and $B_n=K_{\\lceil n/2\\rceil,\\lfloor n/2\\rfloor}$ is the balanced complete bipartite graph on $n$ vertices?",
           "title": "Beaton–Cameron Conjecture 5.5 on the independence-polynomial order of connected triangle-free graphs",
-          "value": "The conjecture extends the paper’s connected bipartite result to connected triangle-free graphs, including graphs with odd cycles. The two pointwise comparisons imply $\\xi(P_n)\\le \\xi(G)\\le \\xi(B_n)$."
+          "value": "The conjecture extends the paper’s two weak-order comparisons from connected bipartite graphs to connected triangle-free graphs, which can contain odd cycles. The comparisons also order the corresponding greatest real independence roots from the path to the input graph and then to the balanced complete bipartite graph."
         },
         "zh": {
           "statement": "对每个正整数 $n$ 和每个有 $n$ 个顶点的连通无三角形有限简单图 $G$，是否恒有\n$$P_n \\preceq G \\preceq B_n$$\n其中 $P_n$ 是有 $n$ 个顶点的路径图，$B_n=K_{\\lceil n/2\\rceil,\\lfloor n/2\\rfloor}$ 是有 $n$ 个顶点的平衡完全二部图？",
           "title": "Beaton–Cameron 猜想 5.5（连通无三角形图的独立多项式序）",
-          "value": "猜想把论文中连通二部图的双边比较推广到连通无三角形图，其中允许出现奇圈。两个逐点比较推出 $\\xi(P_n)\\le \\xi(G)\\le \\xi(B_n)$。"
+          "value": "猜想将论文关于连通二部图的两个弱序比较推广到连通无三角形图，其中允许出现奇圈。这些比较也将三个独立多项式的最大实根从小到大排列为路径图、给定图和平衡完全二部图的最大实根，允许相等。"
         }
       },
       "source": {
@@ -32,8 +32,8 @@
         "locator": "§5, Conjecture 5.5, printed p. 23 (PDF p. 23), immediately following Theorem 5.4 and its proof.",
         "path": "README.md",
         "prior_credit": "Beaton and Cameron prove both comparisons for connected bipartite graphs in Theorem 5.4 (p. 23). The final paragraph of that proof obtains the lower comparison from connectedness and the subgraph and tree comparisons. Conjecture 5.5 asks for both comparisons throughout the connected triangle-free class.",
-        "revision": "f3d699e5979a8553a31bff02477c1f5de1c22e57",
-        "sha256": "796a96013673349062b76d417721e06185e5f337e733fe215159cce4dd90b325"
+        "revision": "e22c7b4a9870f7a1575e3ceb4d7186efad86b262",
+        "sha256": "40110b3c8214300f3d33b5f985b114d225d0898292b3f79370b04cd82be5ed54"
       },
       "state": "preparing",
       "target_digest": "efb941e10750b77278c37618954a4fa0e618063e727bcc63fdd27242a978e103"
