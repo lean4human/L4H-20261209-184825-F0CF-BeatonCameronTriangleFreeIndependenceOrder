@@ -26,7 +26,7 @@ Location: §5, Conjecture 5.5, printed p. 23 (PDF p. 23), immediately following 
 
 Beaton and Cameron prove both comparisons for connected bipartite graphs in Theorem 5.4 (p. 23). The final paragraph of that proof obtains the lower comparison from connectedness and the subgraph and tree comparisons. Conjecture 5.5 asks for both comparisons throughout the connected triangle-free class.
 
-Previous manuscript commit: `f3d699e5979a8553a31bff02477c1f5de1c22e57`
+Previous manuscript commit: `e22c7b4a9870f7a1575e3ceb4d7186efad86b262`
 
 ## 中文题面
 
