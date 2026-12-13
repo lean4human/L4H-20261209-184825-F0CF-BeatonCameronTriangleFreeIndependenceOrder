@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Connectivity excludes the empty graph and permits the singleton graph, which is triangle-free.",
+      "clause": "graph-hypotheses",
+      "conclusion": "Both weak-order comparisons are required for every graph satisfying the hypotheses, with the same cardinality used for both comparison graphs.",
+      "definitions": "SimpleGraph gives symmetric, irreflexive adjacency. CliqueFree 3 rules out cliques on three distinct vertices.",
+      "dependencies": "Mathlib supplies SimpleGraph, Connected, CliqueFree and Fintype.card.",
+      "hypotheses": "Connected and CliqueFree 3 are the two graph hypotheses. Connected entails that the vertex type is inhabited, which gives positive order.",
+      "nonvacuity": "Paths of every positive order are connected and triangle-free. The class also includes odd cycles of length at least five.",
+      "quantifiers": "The universal binders range over finite vertex types and their simple graphs. Taking the cardinality as n covers every positive order, and relabeling on Fin n suffices to represent any such graph.",
+      "scope_and_credit": "These are the hypotheses of Beaton and Cameron’s Conjecture 5.5 and of the pinned upstream theorem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty subset is independent and contributes the empty product, one. At zero every nonempty subset contributes zero.",
+      "clause": "independence-polynomial",
+      "conclusion": "The helper evaluates the polynomial of Section 1 because grouping the summands by cardinality gives the paper’s independent-set coefficients.",
+      "definitions": "Powerset enumerates each subset once. IsIndepSet is applied after the Finset-to-Set coercion. The product of one copy of the real input per vertex equals the input raised to the subset cardinality.",
+      "dependencies": "At both finite-set primitive calls the arguments are explicit. The powerset has type Finset (Finset V), filter receives a predicate with binder S : Finset V, and Finset.sum receives a real-valued summand with binder S : Finset V. The filter coerces S to Set V for IsIndepSet. The argument of S.prod is inferred over V and returns the input x : ℝ.",
+      "hypotheses": "The helper is defined for a simple graph, a finite set of its vertices and a real input. Classical decidability supplies the predicate decision for filter.",
+      "nonvacuity": "For a nonempty graph, singleton subsets supply the positive linear coefficient, and the empty subset supplies the constant term.",
+      "quantifiers": "The sum ranges over all subsets of the supplied finite vertex set, retaining the independent ones. Every use in the target supplies univ.",
+      "scope_and_credit": "The paper gives the polynomial in Section 1 on page 2. Static inspection identifies the finite-set parameter typing described in the brief. The supplied inputs give the repair category and omit the original elaboration diagnostic text.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n equal to one, the path is a single isolated vertex and its polynomial is one plus the input.",
+      "clause": "path",
+      "conclusion": "The path’s independence polynomial is the greater-or-equal side of the first pointwise comparison.",
+      "definitions": "Mathlib’s pathGraph n has vertices Fin n with edges between consecutive vertices. The evaluation uses all its vertices.",
+      "dependencies": "The target uses Mathlib’s pathGraph and the Fintype instance for Fin n.",
+      "hypotheses": "Positive n follows from the connected input graph.",
+      "nonvacuity": "For every allowed n, pathGraph n has n vertices and is connected and triangle-free.",
+      "quantifiers": "One path is determined by the input graph’s order for each instance of the conjecture.",
+      "scope_and_credit": "This is the path in the first weak-order comparison of Conjecture 5.5 and the same graph constructor used in the pinned theorem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For even order the parts have equal sizes. For odd order they differ by one. At order one their sizes are zero and one, so the graph still has one vertex.",
+      "clause": "balanced-complete-bipartite-graph",
+      "conclusion": "The balanced graph’s independence polynomial supplies both the greatest real zero and the lesser-or-equal side of the second comparison.",
+      "definitions": "The two finite parts have floor and ceiling half-sizes. Their sum is n, and swapping the parts preserves the graph up to isomorphism and preserves its polynomial.",
+      "dependencies": "The target uses Mathlib’s completeBipartiteGraph on two finite types with ordinary natural-number division.",
+      "hypotheses": "The order n is the positive cardinality of the connected input graph.",
+      "nonvacuity": "The sum of part sizes is positive on the full domain, so the largest-real-root convention for nonempty graphs applies.",
+      "quantifiers": "One complete bipartite comparison graph is determined by the input graph’s order.",
+      "scope_and_credit": "The graph in the paper’s second comparison has the same parts in the opposite order. The pinned theorem uses the target’s order.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the left endpoint the input polynomial is zero. At the right endpoint both polynomials equal one. At order one the inequality is equality throughout.",
+      "clause": "path-comparison",
+      "conclusion": "The value for the path is greater than or equal to the value for the input graph throughout the interval from the input graph’s greatest real zero to zero.",
+      "definitions": "IsGreatest on the real zero set makes the witness a zero and bounds every real zero above by it. Set.Icc uses the witness as the left endpoint.",
+      "dependencies": "The target uses Mathlib’s IsGreatest, Set.Icc, the order on the reals and the independence evaluation.",
+      "hypotheses": "This comparison is under connectedness and triangle-freeness. The right-hand graph is the input graph, whose order is positive.",
+      "nonvacuity": "The root result cited in Section 1 yields a greatest real zero in the interval from minus one inclusive to zero exclusive. The resulting comparison interval contains both endpoints and interior points.",
+      "quantifiers": "For each graph satisfying the hypotheses, there exists a greatest real zero of its polynomial, and the inequality is required for every real point in the associated closed interval.",
+      "scope_and_credit": "Conjecture 5.5 includes this comparison. The last paragraph of Theorem 5.4’s proof derives it from connectedness and the paper’s subgraph and tree comparisons. The pinned upstream theorem states this interval inequality explicitly.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the left endpoint the balanced graph’s polynomial is zero. At the right endpoint both polynomials equal one. The singleton case gives equality throughout.",
+      "clause": "balanced-complete-bipartite-comparison",
+      "conclusion": "The value for the input graph is greater than or equal to the value for the balanced graph throughout the interval from the balanced graph’s greatest real zero to zero. Lean conjoins this requirement with the path comparison.",
+      "definitions": "The greatest-real-zero witness is taken from the real zero set of the balanced graph, the right-hand graph in the weak order. Its interval is closed.",
+      "dependencies": "This clause uses Mathlib’s IsGreatest and Set.Icc over the real-valued independence evaluation.",
+      "hypotheses": "The input is connected and triangle-free, with positive order. The balanced comparison graph has that same order.",
+      "nonvacuity": "The balanced graph is nonempty, so the cited root result gives a negative greatest real zero and a comparison interval with interior.",
+      "quantifiers": "For each graph satisfying the hypotheses, there exists a greatest real zero of the balanced graph’s polynomial, and the inequality is required for every real point in that closed interval.",
+      "scope_and_credit": "Theorem 5.4 gives the comparison for connected bipartite graphs. Conjecture 5.5 requires it on the connected triangle-free class. The pinned upstream theorem states the same bound and interval.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "baa6502d465a5c57a869e50052235367523e3eff632a4329f2303ee63406984a",
+  "repository": "lean4human/L4H-20261209-184825-F0CF-BeatonCameronTriangleFreeIndependenceOrder",
+  "reviewer_operation": "site-review-VlFp9ESQpSqc7wrK6D8W2z3xmXFPkfJfqlonIKhtx6U",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The paper’s conjecture sentence gives connectedness, triangle-freeness, order and both comparisons. Section 1 supplies the finite simple undirected graph convention, the polynomial, greatest real zeros and the closed-interval weak order. Together they account for every hypothesis and both conclusions in the English and Chinese statements. The immediately preceding theorem concerns connected bipartite graphs, and its last proof paragraph establishes the path comparison from connectedness and the subgraph and tree comparisons. The separate prior-solution citation locates the theorem signature stating both comparisons at the pinned commit. The checked Lean text is byte-identical to the target in admin.json and matches the SHA-256 digest in context.json.",
+  "source_digest": "533947411bae268c4030734c90f93a5d788afc8a9e511b029328901a9eb82370",
+  "target_id": "proposition"
+}

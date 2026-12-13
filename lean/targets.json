@@ -24,6 +24,30 @@
           "value": "猜想将论文关于连通二部图的两个弱序比较推广到连通无三角形图，其中允许出现奇圈。这些比较也将三个独立多项式的最大实根从小到大排列为路径图、给定图和平衡完全二部图的最大实根，允许相等。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty input graph is excluded by Connected. At order one the path, input and balanced graph each have one vertex, and the empty bipartition part is allowed. Set.Icc includes both endpoints. At zero, only the empty independent set contributes.",
+        "correspondence": {
+          "conclusion": "The conjunction compares path versus input on the input graph’s interval, and input versus balanced graph on the balanced graph’s interval. Both pointwise inequalities are weak.",
+          "correspondence": "The upstream signature binds the same graphs, hypotheses, cardinality, greatest-root witnesses, closed intervals and pointwise comparisons. It uses its own evaluator and names the balanced graph K. https://github.com/the-omega-institute/trureturing/blob/0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5/D5/S3/Combinatorics/Graph/Polynomials/BeatonCameron.lean#L70-L79",
+          "definitions": "Section 1 defines the independence polynomial by size counts, identifies the greatest real independence zero, and defines the weak order on the closed interval starting at the right-hand graph’s greatest real zero. The target uses a sum over individual sets and writes out both greatest-zero intervals. https://arxiv.org/pdf/2006.05511v2#page=2 https://arxiv.org/pdf/2006.05511v2#page=3",
+          "hypotheses": "Fintype and SimpleGraph give finite simple undirected graphs. Connected entails a nonempty vertex type and CliqueFree 3 is triangle-freeness.",
+          "reviewer": "site-review-VlFp9ESQpSqc7wrK6D8W2z3xmXFPkfJfqlonIKhtx6U",
+          "scope": "Static review of the registered source statement, its Section 1 definitions, the fixed upstream theorem signature and the digest-bound Lean target. The brief identifies the earlier elaboration failure and repair category. This review inspects the current finite-set type annotations, with compilation status outside the review scope.",
+          "source_statement": "The English and Chinese statements express Beaton and Cameron’s Conjecture 5.5 in arXiv:2006.05511v2, Section 5, printed and PDF page 23, after Theorem 5.4 and its proof. https://arxiv.org/pdf/2006.05511v2#page=23"
+        },
+        "dependencies": "The target imports Mathlib and uses classical decidability for the independence predicate. The explicit finite-set primitive calls fix S : Finset V in both lambdas, the independence test takes S coerced to Set V, and the product is inferred over V with real factors. The upstream theorem is a cited statement, and the local target defines its own evaluation.",
+        "domains": "The input ranges over finite vertex types in Type, which represent all finite orders up to relabeling. The comparisons and roots use real numbers. Every evaluator call enumerates subsets of the full vertex set.",
+        "evidence": {
+          "audit_sha256": "0470a55031d453ff716bcd389ebdadcc3bf462c0613d0c5e3445bbc942faae5c",
+          "owner_pull_request": 3,
+          "proposal_sha256": "baa6502d465a5c57a869e50052235367523e3eff632a4329f2303ee63406984a"
+        },
+        "nonvacuity": "Connected triangle-free graphs exist at each positive order. The root existence stated in Section 1 gives both right-hand graphs a negative greatest real zero, so both closed intervals have interior.",
+        "preparer": "site-publication-39c88b97f64255ca56f810d7e977e44a9df88e9d",
+        "reviewer": "site-review-VlFp9ESQpSqc7wrK6D8W2z3xmXFPkfJfqlonIKhtx6U",
+        "source_sha256": "533947411bae268c4030734c90f93a5d788afc8a9e511b029328901a9eb82370",
+        "target_digest": "0a6ee5530d30c47b948f75961ed093cf7eebe7979b5c3051242f70e1bb7ba3a7"
+      },
       "source": {
         "authors": [
           "Iain Beaton",
@@ -35,7 +59,7 @@
         "revision": "39c88b97f64255ca56f810d7e977e44a9df88e9d",
         "sha256": "533947411bae268c4030734c90f93a5d788afc8a9e511b029328901a9eb82370"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0a6ee5530d30c47b948f75961ed093cf7eebe7979b5c3051242f70e1bb7ba3a7"
     }
   }
